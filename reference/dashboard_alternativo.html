@@ -1,0 +1,645 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0F6E56;--teal-l:#E1F5EE;--teal-m:#1D9E75;--teal-d:#085041;
+  --blu:#185FA5;--blu-l:#E6F1FB;--blu-m:#378ADD;
+  --grn:#3B6D11;--grn-l:#EAF3DE;--grn-m:#639922;
+  --amb:#854F0B;--amb-l:#FAEEDA;--amb-m:#EF9F27;
+  --red:#A32D2D;--red-l:#FCEBEB;--red-m:#E24B4A;
+  --pur:#3C3489;--pur-l:#EEEDFE;--pur-m:#7F77DD;
+}
+.db{font-family:var(--font-sans,system-ui,sans-serif);font-size:13px}
+.db-shell{background:#0D1F1C;border-radius:12px;overflow:hidden}
+.db-top{background:#0A1714;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1A3530}
+.db-brand{display:flex;align-items:center;gap:10px}
+.db-logo{width:28px;height:28px;background:#0F6E56;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.db-logo i{font-size:16px;color:#9FE1CB}
+.db-name{font-size:14px;font-weight:500;color:#D0EDE6}
+.db-sub{font-size:11px;color:#5A8A7A;margin-top:1px}
+.db-actions{display:flex;gap:8px;align-items:center}
+.db-badge{background:#1A3530;border:0.5px solid #2A5548;color:#5DCAA5;font-size:11px;padding:4px 10px;border-radius:6px;display:flex;align-items:center;gap:5px}
+.db-badge i{font-size:13px}
+.db-nav{background:#0A1714;display:flex;gap:2px;padding:0 16px;border-bottom:1px solid #1A3530}
+.db-nav-item{padding:9px 14px;font-size:12px;color:#5A8A7A;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
+.db-nav-item i{font-size:14px}
+.db-nav-item.active{color:#5DCAA5;border-bottom-color:#0F6E56}
+.db-body{padding:14px;background:#0D1F1C}
+
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#0A1714;border-radius:10px;padding:12px 14px;border:0.5px solid #1A3530;cursor:pointer}
+.kpi:hover{border-color:#2A5548}
+.kpi.sel{border-color:#0F6E56;border-width:1.5px}
+.kpi-n{font-size:28px;font-weight:500;line-height:1;margin-bottom:4px}
+.kpi-l{font-size:11px;color:#5A8A7A;font-weight:500}
+.kpi-s{font-size:10px;color:#3A6A5A;margin-top:3px}
+.kpi-bar{height:2px;border-radius:2px;margin-top:10px;background:#1A3530}
+.kpi-bar-fill{height:2px;border-radius:2px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.grid-3{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:10px;margin-bottom:10px}
+.panel{background:#0A1714;border-radius:10px;border:0.5px solid #1A3530;overflow:hidden}
+.ph{padding:10px 14px;border-bottom:0.5px solid #1A3530;display:flex;align-items:center;justify-content:space-between}
+.ph-l{display:flex;align-items:center;gap:7px}
+.ph-l i{font-size:15px;color:#3A8A72}
+.ph-title{font-size:12px;font-weight:500;color:#B0D8CC}
+.ph-r{display:flex;gap:6px;align-items:center}
+.btn-s{background:#1A3530;border:0.5px solid #2A5548;color:#5DCAA5;font-size:11px;padding:4px 9px;border-radius:5px;cursor:pointer}
+.btn-s:hover{background:#1F3D35}
+.pb{padding:12px 14px}
+
+.filter-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.fsel{background:#0A1714;border:0.5px solid #2A5548;color:#9ABDB2;font-size:11px;padding:5px 9px;border-radius:6px;cursor:pointer}
+.fsel:focus{outline:none;border-color:#0F6E56}
+
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.tbl th{color:#3A7A68;font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:6px 10px;border-bottom:0.5px solid #1A3530;text-align:left;white-space:nowrap}
+.tbl td{padding:7px 10px;border-bottom:0.5px solid #122520;color:#8ABDB0;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#0D1F1C}
+.tbl td:first-child{font-weight:500;color:#9FE1CB;font-family:var(--font-mono,monospace);font-size:11px}
+
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;font-size:10.5px;font-weight:500;white-space:nowrap}
+.chip i{font-size:11px}
+.chip-ok{background:#0A2A1C;border:0.5px solid #1D5A36;color:#5DCAA5}
+.chip-pend{background:#1A1A00;border:0.5px solid #4A3800;color:#EF9F27}
+.chip-rev{background:#0A1A2E;border:0.5px solid #1A3A6A;color:#85B7EB}
+.chip-crit{background:#2A0A0A;border:0.5px solid #5A1A1A;color:#F09595}
+
+.fn-tag{background:#0A1A2A;color:#85B7EB;border:0.5px solid #1A3050;font-family:var(--font-mono,monospace);font-size:10px;padding:2px 6px;border-radius:4px}
+.tag-tag{color:#9FE1CB;font-family:var(--font-mono,monospace);font-size:11px}
+
+.ver-list{display:flex;flex-direction:column;gap:8px}
+.ver-item{border-radius:8px;border:0.5px solid #1A3530;overflow:hidden;cursor:pointer}
+.ver-item.current{border-color:#0F6E56;border-width:1.5px}
+.ver-head{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ver-rev{font-size:16px;font-weight:500;color:#5DCAA5;font-family:var(--font-mono,monospace)}
+.ver-meta{font-size:10px;color:#3A8A72;margin-top:1px}
+.ver-body{padding:8px 12px;border-top:0.5px solid #1A3530}
+.ver-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:11px}
+.ver-k{color:#4A8A78}
+.ver-v{color:#9ABDB2;font-weight:500}
+.ver-diff{background:#0A1A12;border-radius:6px;padding:7px 10px;font-size:10.5px;font-family:var(--font-mono,monospace)}
+.diff-add{color:#5DCAA5}
+.diff-rem{color:#F09595}
+.diff-ctx{color:#3A6A58}
+
+.alert-list{display:flex;flex-direction:column;gap:7px}
+.alert-item{border-radius:8px;padding:9px 12px;border-left:3px solid transparent;cursor:pointer}
+.alert-item:hover{opacity:.9}
+.alert-crit{background:#1A0808;border-color:#E24B4A}
+.alert-warn{background:#1A1200;border-color:#EF9F27}
+.alert-info{background:#081018;border-color:#378ADD}
+.alert-ok{background:#081208;border-color:#639922}
+.alert-title{font-size:11.5px;font-weight:500;color:#D0D8D4;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.alert-title i{font-size:13px}
+.alert-sub{font-size:10.5px;color:#5A7870;line-height:1.4}
+.alert-time{font-size:10px;color:#3A5848;margin-top:3px}
+
+.prog-wrap{margin-bottom:12px}
+.prog-label{display:flex;justify-content:space-between;font-size:11px;color:#5A8A7A;margin-bottom:5px}
+.prog-track{background:#1A3530;border-radius:3px;height:8px}
+.prog-fill{height:8px;border-radius:3px}
+
+.stat-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sm-card{background:#0D1F1C;border-radius:7px;padding:9px 11px;border:0.5px solid #1A3530}
+.sm-n{font-size:20px;font-weight:500;margin-bottom:2px}
+.sm-l{font-size:10px;color:#3A8A72}
+
+.flow-row{display:flex;align-items:center;gap:0;margin-top:4px}
+.flow-step{flex:1;text-align:center;padding:6px 4px;font-size:10px;font-weight:500;border-radius:0}
+.flow-step:first-child{border-radius:6px 0 0 6px}
+.flow-step:last-child{border-radius:0 6px 6px 0}
+.flow-arr{font-size:14px;color:#2A5548;flex-shrink:0}
+.flow-done{background:#0A2A1C;color:#5DCAA5;border:0.5px solid #1A4A30}
+.flow-act{background:#1A1A00;color:#EF9F27;border:0.5px solid #3A3000}
+.flow-idle{background:#1A2A28;color:#3A7A68;border:0.5px solid #1A3530}
+
+.timeline-wrap{padding:2px 0}
+.tl-item{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px;border:2px solid}
+.tl-dot-ok{background:#0A2A1C;border-color:#1D9E75}
+.tl-dot-warn{background:#1A1200;border-color:#EF9F27}
+.tl-line{width:1px;background:#1A3530;flex-shrink:0;align-self:stretch;margin-left:4px}
+.tl-content{}
+.tl-title{font-size:11.5px;font-weight:500;color:#9ABDB2;margin-bottom:2px}
+.tl-meta{font-size:10px;color:#3A7A68}
+
+.detail-panel{background:#081410;border-radius:10px;border:0.5px solid #1A3530;padding:14px;margin-top:10px}
+.dp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:0.5px solid #1A3530}
+.dp-tag{font-family:var(--font-mono,monospace);font-size:20px;font-weight:500;color:#5DCAA5}
+.dp-fn{background:#0A1A2A;color:#85B7EB;border:0.5px solid #1A3050;font-family:var(--font-mono,monospace);font-size:12px;padding:3px 8px;border-radius:5px;margin-left:8px}
+.adj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.adj-card{background:#0A1714;border-radius:7px;padding:9px 11px;border:0.5px solid #1A3530}
+.adj-k{font-size:10px;color:#3A8A72;margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.3px}
+.adj-v{font-size:18px;font-weight:500;color:#9FE1CB;font-family:var(--font-mono,monospace)}
+.adj-u{font-size:10px;color:#3A7A68;margin-top:1px}
+.adj-changed{border-color:#0F6E56}
+.adj-v-old{font-size:11px;color:#5A7870;text-decoration:line-through;margin-right:6px}
+</style>
+
+<h2 class="sr-only">Dashboard de gestión de protecciones del Campo CPE6: seguimiento de ajustes, control de versiones, alertas y flujo de aprobación de configuraciones para relés y dispositivos del sistema eléctrico.</h2>
+
+<div class="db">
+<div class="db-shell">
+
+  <div class="db-top">
+    <div class="db-brand">
+      <div class="db-logo"><i class="ti ti-shield-bolt" aria-hidden="true"></i></div>
+      <div>
+        <div class="db-name">ProtecGest CPE6</div>
+        <div class="db-sub">Plataforma de gestión de protecciones · Frontera Energy</div>
+      </div>
+    </div>
+    <div class="db-actions">
+      <div class="db-badge"><i class="ti ti-circle-dot" aria-hidden="true"></i>Estudio vigente: Rev.3</div>
+      <div class="db-badge"><i class="ti ti-calendar" aria-hidden="true"></i>Actualizado: 28 Abr 2025</div>
+      <div class="db-badge" style="color:#F09595;border-color:#5A2A2A;background:#1A0808"><i class="ti ti-alert-triangle" aria-hidden="true"></i>3 alertas activas</div>
+    </div>
+  </div>
+
+  <div class="db-nav">
+    <div class="db-nav-item active" onclick="showSection('resumen')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Resumen</div>
+    <div class="db-nav-item" onclick="showSection('dispositivos')"><i class="ti ti-cpu" aria-hidden="true"></i>Dispositivos</div>
+    <div class="db-nav-item" onclick="showSection('versiones')"><i class="ti ti-git-branch" aria-hidden="true"></i>Versiones</div>
+    <div class="db-nav-item" onclick="showSection('alertas')"><i class="ti ti-bell" aria-hidden="true"></i>Alertas</div>
+    <div class="db-nav-item" onclick="showSection('ajuste')"><i class="ti ti-adjustments-alt" aria-hidden="true"></i>Detalle de ajuste</div>
+  </div>
+
+  <div class="db-body">
+
+    <div id="sec-resumen">
+      <div class="kpi-row">
+        <div class="kpi sel" onclick="selKpi(this,'todos')">
+          <div class="kpi-n" style="color:#5DCAA5">64</div>
+          <div class="kpi-l">Total dispositivos</div>
+          <div class="kpi-s">Relés, fusibles, disyuntores</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%;background:#0F6E56"></div></div>
+        </div>
+        <div class="kpi" onclick="selKpi(this,'impl')">
+          <div class="kpi-n" style="color:#5DCAA5">49</div>
+          <div class="kpi-l">Implementados</div>
+          <div class="kpi-s">Rev.3 aplicada · 76.6%</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:77%;background:#1D9E75"></div></div>
+        </div>
+        <div class="kpi" onclick="selKpi(this,'pend')">
+          <div class="kpi-n" style="color:#EF9F27">11</div>
+          <div class="kpi-l">Pendientes</div>
+          <div class="kpi-s">De implementar en campo</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:17%;background:#EF9F27"></div></div>
+        </div>
+        <div class="kpi" onclick="selKpi(this,'rev')">
+          <div class="kpi-n" style="color:#85B7EB">4</div>
+          <div class="kpi-l">En revisión</div>
+          <div class="kpi-s">Proceso de aprobación activo</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:6%;background:#378ADD"></div></div>
+        </div>
+        <div class="kpi" onclick="selKpi(this,'crit')">
+          <div class="kpi-n" style="color:#F09595">3</div>
+          <div class="kpi-l">Alertas críticas</div>
+          <div class="kpi-s">Revisión vencida o urgente</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:5%;background:#E24B4A"></div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="ph">
+            <div class="ph-l"><i class="ti ti-chart-bar" aria-hidden="true"></i><span class="ph-title">Implementación por zona</span></div>
+          </div>
+          <div class="pb">
+            <div class="prog-wrap">
+              <div class="prog-label"><span>Zona Central</span><span style="color:#5DCAA5">91% · 20/22</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:91%;background:#0F6E56"></div></div>
+            </div>
+            <div class="prog-wrap">
+              <div class="prog-label"><span>Zona Norte</span><span style="color:#5DCAA5">83% · 15/18</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:83%;background:#1D9E75"></div></div>
+            </div>
+            <div class="prog-wrap">
+              <div class="prog-label"><span>Zona Sur</span><span style="color:#EF9F27">58% · 14/24</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:58%;background:#EF9F27"></div></div>
+            </div>
+            <div style="margin-top:14px">
+              <div style="font-size:11px;color:#3A8A72;font-weight:500;margin-bottom:8px">Flujo de aprobación de cambios</div>
+              <div class="flow-row">
+                <div class="flow-step flow-done"><i class="ti ti-file-text" aria-hidden="true" style="display:block;font-size:14px;margin-bottom:2px"></i>Propuesto</div>
+                <div class="flow-arr">›</div>
+                <div class="flow-step flow-done"><i class="ti ti-eye" aria-hidden="true" style="display:block;font-size:14px;margin-bottom:2px"></i>Revisado</div>
+                <div class="flow-arr">›</div>
+                <div class="flow-step flow-act"><i class="ti ti-circle-check" aria-hidden="true" style="display:block;font-size:14px;margin-bottom:2px"></i>Aprobado</div>
+                <div class="flow-arr">›</div>
+                <div class="flow-step flow-idle"><i class="ti ti-bolt" aria-hidden="true" style="display:block;font-size:14px;margin-bottom:2px"></i>Implementado</div>
+              </div>
+              <div style="font-size:10px;color:#3A6A58;margin-top:6px">4 ajustes esperando aprobación · 11 esperando implementación en campo</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph">
+            <div class="ph-l"><i class="ti ti-clock-hour-4" aria-hidden="true"></i><span class="ph-title">Actividad reciente</span></div>
+          </div>
+          <div class="pb">
+            <div class="timeline-wrap">
+              <div class="tl-item">
+                <div><div class="tl-dot tl-dot-ok"></div></div>
+                <div class="tl-content">
+                  <div class="tl-title">REL-012 — Ajuste implementado</div>
+                  <div class="tl-meta">Función 51N · Zona Norte · por C. Ramírez · hace 2 días</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div><div class="tl-dot tl-dot-warn"></div></div>
+                <div class="tl-content">
+                  <div class="tl-title">REL-003 — Cambio propuesto pendiente</div>
+                  <div class="tl-meta">Función 67 · Zona Sur · Revisión requerida · hace 3 días</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div><div class="tl-dot tl-dot-ok"></div></div>
+                <div class="tl-content">
+                  <div class="tl-title">Rev.3 publicada y aprobada</div>
+                  <div class="tl-meta">Integración HFO — 15 dispositivos actualizados · 28 Abr 2025</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div><div class="tl-dot tl-dot-warn"></div></div>
+                <div class="tl-content">
+                  <div class="tl-title">CEL-002 — Revisión de vida útil vencida</div>
+                  <div class="tl-meta">Celda MT Zona Sur · Requiere atención · hace 8 días</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div><div class="tl-dot tl-dot-ok"></div></div>
+                <div class="tl-content">
+                  <div class="tl-title">Auditoría de campo Q1 2025 completada</div>
+                  <div class="tl-meta">38 dispositivos verificados · sin discrepancias · 10 Abr 2025</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#0A1714;border-radius:10px;border:0.5px solid #1A3530;padding:12px 14px">
+        <div style="font-size:11px;font-weight:500;color:#3A8A72;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px">Alertas activas — acción requerida</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div class="alert-item alert-crit">
+            <div class="alert-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i>REL-003 — Pendiente implementar</div>
+            <div class="alert-sub">Función 67 (direccional) · Zona Sur · Ajuste propuesto hace 18 días sin implementar</div>
+            <div class="alert-time"><i class="ti ti-clock" aria-hidden="true" style="font-size:11px"></i> Vence: 15 May 2025</div>
+          </div>
+          <div class="alert-item alert-crit">
+            <div class="alert-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i>REL-006 — Sin revisión &gt;24 meses</div>
+            <div class="alert-sub">Función 79 (reenganche) · Zona Central · Última revisión: Feb 2023</div>
+            <div class="alert-time"><i class="ti ti-clock" aria-hidden="true" style="font-size:11px"></i> Vencido hace 3 meses</div>
+          </div>
+          <div class="alert-item alert-warn">
+            <div class="alert-title"><i class="ti ti-refresh" aria-hidden="true"></i>REL-004 — Revisión en curso</div>
+            <div class="alert-sub">Función 21 (distancia) · Zona Norte · Ajuste post-integración HFO en revisión</div>
+            <div class="alert-time"><i class="ti ti-clock" aria-hidden="true" style="font-size:11px"></i> En proceso · Ing. Vargas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-dispositivos" style="display:none">
+      <div class="filter-row">
+        <select class="fsel" onchange="filterTable()" id="f-zona">
+          <option value="">Todas las zonas</option>
+          <option value="Central">Zona Central</option>
+          <option value="Norte">Zona Norte</option>
+          <option value="Sur">Zona Sur</option>
+        </select>
+        <select class="fsel" onchange="filterTable()" id="f-estado">
+          <option value="">Todos los estados</option>
+          <option value="Implementado">Implementado</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="En revisión">En revisión</option>
+        </select>
+        <select class="fsel" onchange="filterTable()" id="f-fn">
+          <option value="">Todas las funciones</option>
+          <option value="50/51">50/51 Sobrecorriente</option>
+          <option value="87">87 Diferencial</option>
+          <option value="67">67 Direccional</option>
+          <option value="21">21 Distancia</option>
+          <option value="79">79 Reenganche</option>
+        </select>
+        <span style="font-size:11px;color:#3A7A68;align-self:center" id="tbl-count">Mostrando 12 dispositivos</span>
+      </div>
+      <div class="panel">
+        <div class="ph">
+          <div class="ph-l"><i class="ti ti-cpu" aria-hidden="true"></i><span class="ph-title">Registro de dispositivos de protección</span></div>
+          <div class="ph-r">
+            <button class="btn-s" onclick="sendPrompt('Exportar tabla completa de dispositivos de protección campo CPE6 con todos sus ajustes')">Exportar ↗</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="tbl" id="dev-table">
+            <thead>
+              <tr>
+                <th style="width:80px">TAG</th>
+                <th style="width:80px">Función</th>
+                <th style="width:90px">Descripción</th>
+                <th style="width:70px">Zona</th>
+                <th style="width:50px">Rev.</th>
+                <th style="width:100px">Estado</th>
+                <th style="width:80px">Prox. revisión</th>
+                <th style="width:90px">Responsable</th>
+                <th style="width:60px">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="dev-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-versiones" style="display:none">
+      <div class="grid-2">
+        <div>
+          <div class="ver-list" id="ver-list"></div>
+        </div>
+        <div class="panel">
+          <div class="ph">
+            <div class="ph-l"><i class="ti ti-file-diff" aria-hidden="true"></i><span class="ph-title">Comparación Rev.3 vs Rev.2</span></div>
+          </div>
+          <div class="pb">
+            <div style="font-size:11px;color:#3A8A72;margin-bottom:8px">15 ajustes modificados · 3 dispositivos nuevos · 0 eliminados</div>
+            <div class="ver-diff">
+              <div class="diff-ctx">REL-001 · Función 50/51 · Zona Central</div>
+              <div class="diff-rem">− Pickup: 1.2 × In → 1.05 × In</div>
+              <div class="diff-add">+ Pickup: 1.05 × In  ← Nueva fuente HFO</div>
+              <div style="margin:6px 0;border-top:0.5px solid #1A3530"></div>
+              <div class="diff-ctx">REL-007 · Función 87T · Zona Sur</div>
+              <div class="diff-rem">− Sensibilidad diferencial: 0.20 × In</div>
+              <div class="diff-add">+ Sensibilidad diferencial: 0.15 × In</div>
+              <div style="margin:6px 0;border-top:0.5px solid #1A3530"></div>
+              <div class="diff-ctx">REL-015 · Función 51N · Zona Norte</div>
+              <div class="diff-add">+ NUEVO — Relé tierra restringida incorporado</div>
+              <div style="margin:6px 0;border-top:0.5px solid #1A3530"></div>
+              <div class="diff-ctx">FUS-003 · Fusible MT · Zona Sur</div>
+              <div class="diff-rem">− Corriente nominal: 100 A</div>
+              <div class="diff-add">+ Corriente nominal: 125 A  ← Carga aumentada</div>
+            </div>
+            <div style="margin-top:12px">
+              <div style="font-size:11px;color:#3A8A72;font-weight:500;margin-bottom:6px">Motivo del cambio — Rev.3</div>
+              <div style="font-size:11px;color:#6A9A90;line-height:1.6">Integración de planta HFO (SOENERGY). Cambio en flujos de cortocircuito requirió reajuste de umbrales de sobrecorriente en barras 13.8 kV zona Central y Sur. Adición de función de tierra restringida para proteger transformadores de nueva generación.</div>
+            </div>
+            <button style="margin-top:12px;width:100%" onclick="sendPrompt('Generar informe completo de cambios entre Rev.2 y Rev.3 del estudio de coordinación de protecciones CPE6')">Ver informe completo de cambios ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-alertas" style="display:none">
+      <div class="grid-2">
+        <div>
+          <div style="font-size:11px;color:#3A8A72;font-weight:500;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px">Críticas — acción inmediata</div>
+          <div class="alert-list">
+            <div class="alert-item alert-crit">
+              <div class="alert-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i>REL-003 — Ajuste pendiente de implementar</div>
+              <div class="alert-sub">Función 67 (sobrecorriente direccional) · Zona Sur · REL protege alimentador F-SUR-02. Ajuste aprobado en Rev.3 no ha sido aplicado en campo. Riesgo de operación no selectiva ante falla.</div>
+              <div class="alert-time">Propuesto: 10 Abr 2025 · Aprobado: 20 Abr · Sin implementar</div>
+            </div>
+            <div class="alert-item alert-crit">
+              <div class="alert-title"><i class="ti ti-clock" aria-hidden="true"></i>REL-006 — Revisión periódica vencida</div>
+              <div class="alert-sub">Función 79 (reenganche automático) · Zona Central · Último ciclo de verificación: Feb 2023. Superado el umbral de 24 meses sin revisión según procedimiento OPR-ELEC-04.</div>
+              <div class="alert-time">Vencido hace 3 meses · Responsable: pendiente asignar</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#5A8A00;font-weight:500;margin:14px 0 8px;text-transform:uppercase;letter-spacing:.4px">Advertencias — seguimiento activo</div>
+          <div class="alert-list">
+            <div class="alert-item alert-warn">
+              <div class="alert-title"><i class="ti ti-refresh" aria-hidden="true"></i>REL-004 — Cambio en curso sin cerrar</div>
+              <div class="alert-sub">Función 21 (distancia) · Zona Norte · Ajuste post-integración HFO en proceso de revisión desde hace 12 días. Pendiente aprobación de Ing. Vargas.</div>
+              <div class="alert-time">Iniciado: 16 Abr 2025 · Revisión: Ing. J. Vargas</div>
+            </div>
+            <div class="alert-item alert-warn">
+              <div class="alert-title"><i class="ti ti-calendar" aria-hidden="true"></i>8 dispositivos — revisión próxima en 60 días</div>
+              <div class="alert-sub">Zona Sur (5) y Zona Norte (3). Programar visita de campo antes del 30 Jun 2025 para evitar vencimiento.</div>
+              <div class="alert-time">Fecha límite: 30 Jun 2025</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:#3A8A72;font-weight:500;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px">Indicadores de gestión</div>
+          <div class="panel" style="margin-bottom:10px">
+            <div class="pb">
+              <div class="prog-wrap">
+                <div class="prog-label"><span>Ajustes implementados Rev.3</span><span style="color:#5DCAA5">77%</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:77%;background:#0F6E56"></div></div>
+              </div>
+              <div class="prog-wrap">
+                <div class="prog-label"><span>Dispositivos con revisión vigente</span><span style="color:#5DCAA5">88%</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:88%;background:#1D9E75"></div></div>
+              </div>
+              <div class="prog-wrap">
+                <div class="prog-label"><span>Tiempo promedio de implementación</span><span style="color:#EF9F27">14 días</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:47%;background:#EF9F27"></div></div>
+              </div>
+              <div class="prog-wrap">
+                <div class="prog-label"><span>Cumplimiento plan de auditoría</span><span style="color:#5DCAA5">100%</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:100%;background:#0F6E56"></div></div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#3A8A72;font-weight:500;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px">Próximas acciones programadas</div>
+          <div class="alert-item alert-ok" style="margin-bottom:7px">
+            <div class="alert-title"><i class="ti ti-map-pin" aria-hidden="true"></i>Visita de campo — Zona Sur</div>
+            <div class="alert-sub">Implementación REL-003 y REL-006. Verificación de 5 ajustes pendientes.</div>
+            <div class="alert-time">Programada: 12 May 2025</div>
+          </div>
+          <div class="alert-item alert-info">
+            <div class="alert-title"><i class="ti ti-file-check" aria-hidden="true"></i>Auditoría Q2 2025</div>
+            <div class="alert-sub">Revisión de campo completa — todos los dispositivos. Preparación de Rev.4 si aplica.</div>
+            <div class="alert-time">Programada: Jul 2025</div>
+          </div>
+          <button style="margin-top:12px;width:100%" onclick="sendPrompt('Generar plan de acción detallado para resolver todas las alertas activas de protecciones del campo CPE6')">Generar plan de acción ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-ajuste" style="display:none">
+      <div class="detail-panel">
+        <div class="dp-header">
+          <div style="display:flex;align-items:center;gap:0">
+            <span class="dp-tag">REL-001</span>
+            <span class="dp-fn">50/51</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="font-size:11px;color:#3A8A72">Zona Central · Alimentador F-CEN-01</span>
+            <span class="chip chip-ok"><i class="ti ti-check" aria-hidden="true"></i>Implementado Rev.3</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#3A8A72;font-weight:500;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px">Ajustes vigentes — Rev.3 · Aprobada 28 Abr 2025</div>
+        <div class="adj-grid">
+          <div class="adj-card adj-changed">
+            <div class="adj-k">Pickup (Ip)</div>
+            <div style="display:flex;align-items:baseline">
+              <span class="adj-v-old">1.20 ×In</span>
+              <span class="adj-v">1.05 ×In</span>
+            </div>
+            <div class="adj-u">Modificado · Integración HFO</div>
+          </div>
+          <div class="adj-card">
+            <div class="adj-k">Tiempo de retardo (t)</div>
+            <div class="adj-v">0.30 s</div>
+            <div class="adj-u">Sin cambio vs Rev.2</div>
+          </div>
+          <div class="adj-card">
+            <div class="adj-k">Curva</div>
+            <div class="adj-v" style="font-size:14px">IEC Normal Inversa</div>
+            <div class="adj-u">Sin cambio vs Rev.2</div>
+          </div>
+          <div class="adj-card adj-changed">
+            <div class="adj-k">Función 51 (tiempo inverso)</div>
+            <div style="display:flex;align-items:baseline">
+              <span class="adj-v-old">TDS: 0.20</span>
+              <span class="adj-v">TDS: 0.18</span>
+            </div>
+            <div class="adj-u">Modificado · Coordinación cascada</div>
+          </div>
+          <div class="adj-card">
+            <div class="adj-k">Función 50 (instantáneo)</div>
+            <div class="adj-v">8 × In</div>
+            <div class="adj-u">Sin cambio vs Rev.2</div>
+          </div>
+          <div class="adj-card">
+            <div class="adj-k">Función 51N (tierra)</div>
+            <div class="adj-v">0.10 × In</div>
+            <div class="adj-u">Sin cambio vs Rev.2</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:0.5px solid #1A3530;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <div style="font-size:11px;color:#3A8A72;font-weight:500;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px">Trazabilidad del cambio</div>
+            <div style="font-size:11px;color:#6A9A90;line-height:1.7">
+              Propuesto por: Ing. A. Torres · 8 Abr 2025<br>
+              Revisado por: Ing. C. Ramírez · 15 Abr 2025<br>
+              Aprobado por: Ing. L. Vargas · 20 Abr 2025<br>
+              Implementado por: Téc. F. Mora · 28 Abr 2025
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#3A8A72;font-weight:500;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px">Justificación técnica</div>
+            <div style="font-size:11px;color:#6A9A90;line-height:1.7">Reducción del pickup de 1.20 a 1.05 ×In para mejorar sensibilidad ante fallas de alta impedancia en la barra 13.8 kV, dado el aporte de corriente de la nueva planta HFO. Coordinado con relé aguas arriba REL-000 (margen de selectividad: 0.3 s).</div>
+          </div>
+        </div>
+        <button style="margin-top:12px;width:100%" onclick="sendPrompt('Analizar el impacto del cambio de pickup de REL-001 de 1.20 a 1.05×In sobre la coordinación con los relés adyacentes en el campo CPE6')">Analizar impacto en coordinación ↗</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DEVS = [
+  {tag:'REL-001',fn:'50/51',desc:'Sobrecorriente fase',zona:'Central',rev:'3',estado:'Implementado',next:'Oct 2025',resp:'C. Ramírez'},
+  {tag:'REL-002',fn:'87T',  desc:'Diferencial trafo',  zona:'Sur',    rev:'3',estado:'Implementado',next:'Dic 2025',resp:'A. Torres'},
+  {tag:'REL-003',fn:'67',   desc:'Direcc. corriente',  zona:'Sur',    rev:'3',estado:'Pendiente',   next:'May 2025',resp:'Sin asignar'},
+  {tag:'REL-004',fn:'21',   desc:'Distancia',          zona:'Norte',  rev:'3',estado:'En revisión', next:'Jun 2025',resp:'J. Vargas'},
+  {tag:'REL-005',fn:'50/51N',desc:'Sobrecorriente tierra',zona:'Central',rev:'3',estado:'Implementado',next:'Nov 2025',resp:'C. Ramírez'},
+  {tag:'REL-006',fn:'79',   desc:'Reenganche auto',    zona:'Central',rev:'2',estado:'Pendiente',   next:'Vencido', resp:'Sin asignar'},
+  {tag:'REL-007',fn:'87T',  desc:'Diferencial trafo',  zona:'Norte',  rev:'3',estado:'Implementado',next:'Ene 2026',resp:'A. Torres'},
+  {tag:'REL-008',fn:'50/51',desc:'Sobrecorriente fase', zona:'Norte', rev:'3',estado:'Implementado',next:'Feb 2026',resp:'F. Mora'},
+  {tag:'FUS-001',fn:'Fusible',desc:'Fusible MT 100A',  zona:'Sur',    rev:'3',estado:'Implementado',next:'Mar 2026',resp:'F. Mora'},
+  {tag:'FUS-002',fn:'Fusible',desc:'Fusible MT 125A',  zona:'Sur',    rev:'3',estado:'Pendiente',   next:'May 2025',resp:'Sin asignar'},
+  {tag:'DIS-001',fn:'Disyuntor',desc:'Disyuntor SF6',  zona:'Central',rev:'3',estado:'Implementado',next:'Jun 2026',resp:'C. Ramírez'},
+  {tag:'REL-009',fn:'67N',  desc:'Tierra dir.',        zona:'Sur',    rev:'3',estado:'En revisión', next:'Jul 2025',resp:'J. Vargas'},
+];
+
+const chipClass = {Implementado:'chip-ok', Pendiente:'chip-pend', 'En revisión':'chip-rev'};
+const chipIcon  = {Implementado:'ti-check', Pendiente:'ti-clock', 'En revisión':'ti-refresh'};
+
+function renderTable(data){
+  const b = document.getElementById('dev-body');
+  document.getElementById('tbl-count').textContent = `Mostrando ${data.length} dispositivos`;
+  b.innerHTML = data.map(d=>`<tr>
+    <td>${d.tag}</td>
+    <td><span class="fn-tag">${d.fn}</span></td>
+    <td style="color:#7AAAA0">${d.desc}</td>
+    <td style="color:#5A8A7A">${d.zona}</td>
+    <td style="color:#3A8A72;font-family:var(--font-mono,monospace)">${d.rev}</td>
+    <td><span class="chip ${chipClass[d.estado]}"><i class="ti ${chipIcon[d.estado]}" aria-hidden="true"></i>${d.estado}</span></td>
+    <td style="color:${d.next==='Vencido'?'#F09595':'#5A8A7A'}">${d.next}</td>
+    <td style="color:#3A7A68">${d.resp}</td>
+    <td><button class="btn-s" onclick="showAjuste('${d.tag}')">Ver</button></td>
+  </tr>`).join('');
+}
+
+function filterTable(){
+  const z = document.getElementById('f-zona').value;
+  const e = document.getElementById('f-estado').value;
+  const f = document.getElementById('f-fn').value;
+  const filtered = DEVS.filter(d=>
+    (!z || d.zona===z) &&
+    (!e || d.estado===e) &&
+    (!f || d.fn.includes(f.split(' ')[0]))
+  );
+  renderTable(filtered);
+}
+
+const VERSIONS = [
+  {rev:'Rev.3',date:'28 Abr 2025',motivo:'Integración planta HFO',author:'A. Torres',cambios:15,current:true,
+   items:[{k:'Dispositivos actualizados',v:'15'},{k:'Nuevos dispositivos',v:'3'},{k:'Estado',v:'Vigente'}]},
+  {rev:'Rev.2',date:'12 Sep 2024',motivo:'Nueva celda CEL-005 Zona Norte',author:'C. Ramírez',cambios:7,current:false,
+   items:[{k:'Dispositivos actualizados',v:'7'},{k:'Nuevos dispositivos',v:'1'},{k:'Estado',v:'Archivada'}]},
+  {rev:'Rev.1',date:'05 Mar 2024',motivo:'Ajuste post-falla TR-003 Zona Sur',author:'J. Vargas',cambios:4,current:false,
+   items:[{k:'Dispositivos actualizados',v:'4'},{k:'Nuevos dispositivos',v:'0'},{k:'Estado',v:'Archivada'}]},
+  {rev:'Rev.0',date:'15 Nov 2023',motivo:'Estudio base inicial',author:'A. Torres',cambios:49,current:false,
+   items:[{k:'Dispositivos registrados',v:'49'},{k:'Nuevos dispositivos',v:'49'},{k:'Estado',v:'Archivada'}]},
+];
+
+function renderVersions(){
+  const vl = document.getElementById('ver-list');
+  vl.innerHTML = VERSIONS.map(v=>`
+    <div class="ver-item ${v.current?'current':''}">
+      <div class="ver-head" style="background:${v.current?'#0A2A1C':'#0A1714'}">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="ver-rev">${v.rev}</span>
+            ${v.current?'<span class="chip chip-ok" style="font-size:10px"><i class="ti ti-circle-dot" aria-hidden="true"></i>Vigente</span>':'<span style="font-size:10px;color:#3A6A58;background:#0A1714;padding:2px 7px;border-radius:4px;border:0.5px solid #1A3530">Archivada</span>'}
+          </div>
+          <div class="ver-meta">${v.date} · ${v.author}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:20px;font-weight:500;color:${v.current?'#5DCAA5':'#3A7A68'}">${v.cambios}</div>
+          <div style="font-size:10px;color:#3A5848">cambios</div>
+        </div>
+      </div>
+      <div class="ver-body">
+        <div style="font-size:11px;color:#6A9A90;margin-bottom:7px"><i class="ti ti-notes" aria-hidden="true" style="font-size:12px"></i> ${v.motivo}</div>
+        ${v.items.map(i=>`<div class="ver-row"><span class="ver-k">${i.k}</span><span class="ver-v">${i.v}</span></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function showSection(id){
+  ['resumen','dispositivos','versiones','alertas','ajuste'].forEach(s=>{
+    const el = document.getElementById('sec-'+s);
+    if(el) el.style.display = s===id?'block':'none';
+  });
+  document.querySelectorAll('.db-nav-item').forEach((el,i)=>{
+    const ids = ['resumen','dispositivos','versiones','alertas','ajuste'];
+    el.classList.toggle('active', ids[i]===id);
+  });
+  if(id==='dispositivos') renderTable(DEVS);
+  if(id==='versiones') renderVersions();
+}
+
+function showAjuste(tag){
+  showSection('ajuste');
+}
+
+function selKpi(el,filter){
+  document.querySelectorAll('.kpi').forEach(k=>k.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+renderTable(DEVS);
+renderVersions();
+</script>
